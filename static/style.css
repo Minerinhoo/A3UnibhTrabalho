@@ -1,0 +1,215 @@
+/* ====== GLOBAL ====== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+
+    background: radial-gradient(circle at 40% 20%, #ffffff, #e5e5e5 40%, #d2d2d2 90%);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ====== DEPTH LAYERS (VisionOS Touch) ====== */
+.vision-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: rgba(255,255,255,0.03);
+}
+
+.blur-1 {
+    backdrop-filter: blur(30px);
+}
+
+.blur-2 {
+    backdrop-filter: blur(60px);
+}
+
+/* ====== MAIN CARD ====== */
+.chat-wrapper {
+    width: 430px;
+    height: 620px;
+
+    display: flex;
+    flex-direction: column;
+    border-radius: 28px;
+    overflow: hidden;
+
+    /* VisionOS Glass */
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,0.45);
+
+    /* Apple Soft Shadow */
+    box-shadow:
+        0 8px 24px rgba(0,0,0,0.12),
+        0 20px 60px rgba(0,0,0,0.10);
+
+    animation: fadePop 0.35s ease-out;
+}
+
+/* ====== HEADER ====== */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* VisionOS Glow */
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+}
+
+.bot-name {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1c1c1e;
+}
+
+.bot-status {
+    font-size: 14px;
+    color: #34c759; /* iOS green */
+}
+
+/* ====== CHAT BODY ====== */
+.chat-body {
+    flex: 1;
+    padding: 18px;
+    overflow-y: auto;
+
+    background: rgba(255,255,255,0.25);
+}
+
+/* ====== MESSAGE BUBBLES ====== */
+.message {
+    max-width: 75%;
+    padding: 12px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+
+    margin-bottom: 14px;
+    border-radius: 20px;
+
+    animation: bubbleIn 0.25s ease;
+}
+
+/* USER — iMessage Blue */
+.user-message {
+    align-self: flex-end;
+
+    background: linear-gradient(135deg, #007aff, #0a84ff);
+    color: white;
+
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,122,255,0.25);
+}
+
+/* BOT — Grey Glass Bubble */
+.bot-message {
+    align-self: flex-start;
+
+    background: rgba(255,255,255,0.85);
+    color: #1c1c1e;
+
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,0,0,0.05);
+
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ====== TYPING DOTS ====== */
+.typing {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #8e8e93;
+    border-radius: 50%;
+
+    animation: dotPulse 1.3s infinite ease-in-out;
+}
+
+.dot:nth-child(2) { animation-delay: .15s; }
+.dot:nth-child(3) { animation-delay: .30s; }
+
+@keyframes dotPulse {
+  0%, 100% { opacity: .3; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+/* ====== INPUT AREA ====== */
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+
+    background: rgba(255,255,255,0.55);
+    border-top: 1px solid rgba(255,255,255,0.45);
+    backdrop-filter: blur(15px);
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 30px;
+    outline: none;
+
+    background: rgba(255,255,255,0.9);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+
+    font-size: 15px;
+}
+
+/* SEND BUTTON iOS */
+.chat-input-area button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+
+    background: linear-gradient(135deg, #007aff, #0a84ff);
+    color: white;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: 0.22s;
+}
+
+.chat-input-area button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,122,255,0.3);
+}
+
+/* ====== ANIMATIONS ====== */
+@keyframes fadePop {
+    from { opacity: 0; transform: scale(0.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bubbleIn {
+    from { opacity: 0; transform: translateY(6px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}

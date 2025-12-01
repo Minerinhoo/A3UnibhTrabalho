@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aurora IA – VisionOS Edition</title>
+
+<!-- CSS Principal -->
+<link rel="stylesheet" href="/static/style.css">
+
+<!-- Ícone opcional -->
+<link rel="icon" href="/static/avatar.png">
+
+</head>
+
+<body>
+
+<!-- CAMADA DE PROFUNDIDADE (VISION PRO FLOATING) -->
+<div class="vision-layer"></div>
+<div class="vision-layer blur-1"></div>
+<div class="vision-layer blur-2"></div>
+
+<!-- WRAPPER DO CHAT -->
+<div class="chat-wrapper visionos-card">
+
+    <!-- ===== HEADER ===== -->
+    <div class="chat-header">
+        <img src="/static/avatar.png" class="avatar vision-avatar">
+
+        <div class="header-info">
+            <div class="bot-name">Aurora IA</div>
+            <div class="bot-status">online</div>
+        </div>
+    </div>
+
+    <!-- ===== CHAT BODY ===== -->
+    <div id="chatBody" class="chat-body"></div>
+
+    <!-- ===== INPUT AREA ===== -->
+    <div class="chat-input-area">
+        <input 
+            id="userInput" 
+            type="text" 
+            placeholder="Escreva uma mensagem…" 
+            autocomplete="off"
+            class="vision-input"
+        >
+
+        <button id="sendBtn" class="vision-send">➤</button>
+    </div>
+</div>
+
+<!-- SCRIPT PRINCIPAL -->
+<script src="/static/script.js"></script>
+
+</body>
+</html>
